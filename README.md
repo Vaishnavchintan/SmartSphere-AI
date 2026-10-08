@@ -115,3 +115,6 @@ pytest tests/ -v
 
 ## 🤖 GitHub Actions CI/CD Integration
 An automated workflow is provided at `.github/workflows/ai-code-review.yml`. It runs on every Pull Request, analyzes changed Python files, and posts a consolidated Markdown report directly to the PR comments.
+
+To run this project click on url
+https://smartsphere-ai-multi-agent-code-review-documentat.ai.studio/
