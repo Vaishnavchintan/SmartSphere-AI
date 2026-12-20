@@ -6,21 +6,55 @@ Usage:
 """
 
 import argparse
-import sys
 import os
+import sys
 from dotenv import load_dotenv
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
 
 load_dotenv()
 
 from src.agents.crew import SmartSphereCrew
-from src.tools.static_analyzer import RadonTool, BanditTool, SecretScannerTool
+
+app = FastAPI(title="SmartSphere AI")
+
+
+class ReviewRequest(BaseModel):
+    code_content: str
+    filename: str = "app.py"
+
+
+@app.get("/")
+def home():
+    return {"status": "SmartSphere AI API is running"}
+
+
+@app.post("/review")
+def review_code(request: ReviewRequest):
+    try:
+        crew = SmartSphereCrew(repo_path=".")
+        report_markdown = crew.run(
+            code_content=request.code_content, filename=request.filename
+        )
+        return {"report": report_markdown}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 def main():
-    parser = argparse.ArgumentParser(description="SmartSphere AI — Multi-Agent Code Review & Doc Generation")
+    parser = argparse.ArgumentParser(
+        description="SmartSphere AI — Multi-Agent Code Review & Doc Generation"
+    )
     parser.add_argument("--file", type=str, help="Target Python file to review")
-    parser.add_argument("--repo", type=str, default=".", help="Repository path for RAG context")
-    parser.add_argument("--out", type=str, default="report.md", help="Output Markdown report path")
+    parser.add_argument(
+        "--repo", type=str, default=".", help="Repository path for RAG context"
+    )
+    parser.add_argument(
+        "--out",
+        type=str,
+        default="report.md",
+        help="Output Markdown report path",
+    )
     args = parser.parse_args()
 
     target_file = args.file or os.path.join(args.repo, "app.py")
@@ -33,13 +67,18 @@ def main():
 
     print(f"[*] Starting SmartSphere AI Multi-Agent Crew on '{target_file}'...")
     crew = SmartSphereCrew(repo_path=args.repo)
-    report_markdown = crew.run(code_content=code_content, filename=os.path.basename(target_file))
+    report_markdown = crew.run(
+        code_content=code_content, filename=os.path.basename(target_file)
+    )
 
     with open(args.out, "w", encoding="utf-8") as f:
         f.write(report_markdown)
 
-    print(f"[✓] Multi-agent review completed successfully! Report written to '{args.out}'.")
+    print(
+        f"[✓] Multi-agent review completed successfully! Report written to '{args.out}'."
+    )
 
 
 if __name__ == "__main__":
     main()
+
