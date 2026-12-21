@@ -1,0 +1,11 @@
+{
+    "recommendations": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.debugpy",
+        "ms-python.black-formatter",
+        "bierner.markdown-mermaid",
+        "humao.rest-client",
+        "esbenp.prettier-vscode"
+    ]
+}

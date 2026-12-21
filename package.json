@@ -1,0 +1,17 @@
+{
+  "name": "smartsphere-ai",
+  "version": "1.0.0",
+  "description": "A multi-agent system where four specialized AI agents (Code Quality, Security, Documentation, Testing) collaborate — via **CrewAI** for orchestration and **LangChain** for tools/RAG/LLM plumbing — to review Python code the way a real engineering team would: multiple domain experts, each grounded in deterministic tooling, synthesizing into one report.",
+  "main": "index.js",
+  "directories": {
+    "example": "examples",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

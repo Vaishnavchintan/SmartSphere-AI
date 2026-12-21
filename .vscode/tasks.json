@@ -1,0 +1,39 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Setup: Create venv + install deps",
+            "type": "shell",
+            "command": "python -m venv venv && venv/bin/pip install -r requirements.txt",
+            "windows": {
+                "command": "python -m venv venv && venv\\Scripts\\pip install -r requirements.txt"
+            },
+            "problemMatcher": [],
+            "group": "build"
+        },
+        {
+            "label": "Run: Pytest",
+            "type": "shell",
+            "command": "${workspaceFolder}/venv/bin/pytest tests/ -v",
+            "windows": {
+                "command": "${workspaceFolder}\\venv\\Scripts\\pytest tests/ -v"
+            },
+            "problemMatcher": [],
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Run: API Server",
+            "type": "shell",
+            "command": "${workspaceFolder}/venv/bin/uvicorn src.api:app --reload",
+            "windows": {
+                "command": "${workspaceFolder}\\venv\\Scripts\\uvicorn src.api:app --reload"
+            },
+            "problemMatcher": [],
+            "isBackground": true,
+            "group": "none"
+        }
+    ]
+}

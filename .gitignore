@@ -1,0 +1,23 @@
+# Environments
+venv/
+.venv/
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# Outputs
+report.md
+*.faiss
+*.pkl
+
+# VS Code local overrides
+.vscode/*.local.json
+
+# OS
+.DS_Store
+Thumbs.db
