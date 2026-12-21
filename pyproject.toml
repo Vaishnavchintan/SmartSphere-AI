@@ -40,3 +40,6 @@ build-backend = "hatchling.build"
 line-length = 88
 target-version = "py311"
 select = ["E", "F", "B", "S", "D"]
+
+[tool.vercel]
+entrypoint = "src.api:app"
