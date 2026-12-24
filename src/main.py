@@ -11,6 +11,7 @@ import sys
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
+from src.api import app
 
 load_dotenv()
 
